@@ -35,6 +35,7 @@ import "@revolt/ui/styles";
 
 import AuthPage from "./Auth";
 import Interface from "./Interface";
+import Updater from "./updater/Updater";
 import "./index.css";
 import { DevelopmentPage } from "./interface/Development";
 import { Discover } from "./interface/Discover";
@@ -140,6 +141,7 @@ render(
   () => (
     <StateContext>
       <Router root={MountContext}>
+        <Route path="/updater" component={Updater} />
         <Route path="/login" component={AuthPage as never}>
           <Route path="/delete/:token" component={FlowDeleteAccount} />
           <Route path="/check" component={FlowCheck} />
